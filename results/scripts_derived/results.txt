@@ -1,0 +1,26 @@
+Sample: 170 providers, 2040 records
+Figure 1: pooled r = 0.146
+Figure 2: view -27.4 to 29.3; 42 records outside (11 providers)
+Figure 3: volume peaks March 2026; stay peaks January 2026
+         visits_per_day  median_minutes
+month                                  
+2025-04           418.8           162.7
+2025-05           424.0           159.9
+2025-06           431.4           160.6
+2025-07           426.1           156.3
+2025-08           400.4           156.0
+2025-09           423.1           160.2
+2025-10           429.5           161.6
+2025-11           431.8           163.1
+2025-12           412.2           162.1
+2026-01           412.9           164.2
+2026-02           416.9           159.0
+2026-03           434.1           155.4
+Figure 4: minutes per 10% higher volume [95% CI], records
+  Original sample (170)             -0.03 [ -1.15,  1.08]  n=2040
+  Exclude 8 providers (162)         -1.67 [ -5.24,  1.89]  n=1944
+  Coverage 80-120% (109)             0.83 [ -1.90,  3.56]  n=1308
+  MSitAE counts (147)                1.01 [ -1.34,  3.37]  n=1764
+  Type 1 providers (121)            -3.70 [ -8.87,  1.47]  n=1452
+  Exclude row: providers with 2+ of the 42 extreme records
+Footnote: Volume is ECDS attendances (CQI measure AEQI011, MSITAE_COMPARISON_ECDS), which are lower than SitRep (MSitAE) attendance totals.

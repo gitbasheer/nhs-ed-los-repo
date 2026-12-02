@@ -1,0 +1,8 @@
+# Python 3.10 (tested with 3.10.22 on macOS arm64). These pins do not install on Python 3.9.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+statsmodels==0.15.0
+matplotlib==3.10.9
+patsy==1.0.3
+pillow==12.3.0

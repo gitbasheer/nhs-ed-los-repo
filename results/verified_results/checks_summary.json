@@ -1,0 +1,22 @@
+{
+  "pooled_pearson": 0.14627245336185496,
+  "pooled_spearman": 0.29243163095873387,
+  "flagged_records": 42,
+  "flags_outside_80_120": 37,
+  "flags_with_unequal_published_counts": 42,
+  "excluded_8_provider_codes": [
+    "8J094",
+    "AD903",
+    "AGQ",
+    "AQN04",
+    "DX802",
+    "RQW",
+    "RWD",
+    "RY5"
+  ],
+  "flag_cutoffs_log_volume": [
+    -0.2740721451160998,
+    0.2934858778705007
+  ],
+  "primary_saved_output_match": true
+}

@@ -1,0 +1,165 @@
+{
+  "run": "run_20261201_194508",
+  "script": "src/reproduce/make_figures.py",
+  "figures": [
+    {
+      "file": "Figure2_volume_within_provider.png",
+      "sha256": "963d0908380111253c576396f27cedd4881ce415b04f1dfe2d4db4644ab336da",
+      "deck_slide": 11,
+      "sources": [
+        "pkg/nhs_ed_analysis/adjusted_plot_data.csv",
+        "pkg/verified_results/volume_checks_verified.csv row 'Primary volume model'"
+      ],
+      "plotted_values": {
+        "estimate_per_10pct": -0.0340563827789932,
+        "ci95_t": [
+          -1.1479281282840084,
+          1.079815362726022
+        ],
+        "observations_in_model": 2040,
+        "points_shown": 1998
+      }
+    },
+    {
+      "file": "Figure6_occupancy_gap_within_provider.png",
+      "sha256": "f1e4b6e52e91611ea9d8f33e7183a553697d43d0659d26a234f9eb9ba6742456",
+      "deck_slide": 12,
+      "sources": [
+        "pkg/nhs_bed_occupancy_analysis/adjusted_plot_data.csv",
+        "pkg/nhs_bed_occupancy_analysis/model_results.csv row 'Primary: exclude prior reporting concerns'"
+      ],
+      "plotted_values": {
+        "estimate_per_5pp": 26.13304733831719,
+        "ci95": [
+          1.8965089433215665,
+          50.36958573331282
+        ],
+        "slope_per_1pp": 5.2266094676634385,
+        "points_shown": 1416
+      }
+    },
+    {
+      "file": "Figure7_admitted_vs_nonadmitted.png",
+      "sha256": "63f5886067eeb4b2cb9951d79c18cacd143a8fa5f4d1c32fd1c2d61e329d5159",
+      "deck_slide": 13,
+      "sources": [
+        "pkg/nhs_bed_occupancy_analysis/component_results.csv rows ['Admitted median', 'Non-admitted median', 'Admitted minus non-admitted gap']"
+      ],
+      "plotted_values": {
+        "Admitted median": [
+          31.663098697205328,
+          8.36552509097678,
+          54.96067230343388
+        ],
+        "Non-admitted median": [
+          5.530051358888138,
+          1.7352696765589788,
+          9.324833041217298
+        ],
+        "Difference between medians": [
+          26.13304733831719,
+          1.8965089433215665,
+          50.36958573331282
+        ]
+      }
+    },
+    {
+      "file": "Figure4_volume_sensitivity_RESULTS_TEXT_models.png",
+      "sha256": "62bb958b2bdeb2f18e8e456fd0ab9701239784cc747c26246cf9eccea56b5f19",
+      "deck_slide": 14,
+      "sources": [
+        "pkg/verified_results/volume_checks_verified.csv rows ['Primary volume model', 'Volume model restricted to the 121 bed-matched provider codes', 'Coverage 80-120% every month', 'MSitAE volume, positive all 12 months', 'Exclude 8 providers with at least 2 flags', 'All available records']"
+      ],
+      "plotted_values": {
+        "Primary model": [
+          -0.0340563827789932,
+          -1.1479281282840084,
+          1.079815362726022,
+          170
+        ],
+        "121 bed-linkable": [
+          -3.7033598396614344,
+          -8.872816589337747,
+          1.4660969100148782,
+          121
+        ],
+        "Coverage 80\u2013120%": [
+          0.8323400325064222,
+          -1.8985700445438605,
+          3.563250109556705,
+          109
+        ],
+        "MSitAE volume": [
+          1.014944999827304,
+          -1.339930543465799,
+          3.3698205431204076,
+          147
+        ],
+        "Exclude 8 flagged": [
+          -1.6720266843130396,
+          -5.237033438904879,
+          1.8929800702788004,
+          162
+        ],
+        "All records": [
+          0.0041929132901624,
+          -1.0105201138498725,
+          1.0189059404301972,
+          177
+        ]
+      }
+    },
+    {
+      "file": "Figure8_occupancy_sensitivity.png",
+      "sha256": "83f5d42626a7fdb9015093b4466e99c01cd46177c95ddf068a7aa948a4d87fe7",
+      "deck_slide": 14,
+      "sources": [
+        "pkg/nhs_bed_occupancy_analysis/model_results.csv rows ['All 120 complete trusts', 'Primary: exclude prior reporting concerns', 'Coverage 80-120% every month', 'Without volume adjustment', 'MSitAE volume adjustment', 'At least 100 admitted eligible visits every month', 'Previous-month occupancy']"
+      ],
+      "plotted_values": {
+        "All 120 trusts": [
+          25.515506228990866,
+          1.4857351587091516,
+          49.545277299272584,
+          120
+        ],
+        "Primary 118 trusts": [
+          26.13304733831719,
+          1.8965089433215665,
+          50.36958573331282,
+          118
+        ],
+        "Coverage 80\u2013120%": [
+          15.029513569047632,
+          -4.9454232439907475,
+          35.00445038208601,
+          90
+        ],
+        "No volume adjustment": [
+          23.564734973457483,
+          0.2592930136483318,
+          46.870176933266634,
+          118
+        ],
+        "MSitAE volume control": [
+          22.73400455357528,
+          0.2521257015336342,
+          45.21588340561693,
+          118
+        ],
+        "Admitted count >=100": [
+          28.018715418328,
+          3.6536808600193016,
+          52.3837499766367,
+          117
+        ],
+        "Previous-month occupancy": [
+          5.042406532299578,
+          -15.800807005838106,
+          25.885620070437263,
+          118
+        ]
+      }
+    }
+  ]
+}

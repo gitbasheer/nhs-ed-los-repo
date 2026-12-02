@@ -1,0 +1,18 @@
+{
+  "hypothesis": "Within a provider, higher occupancy is associated with a wider admitted-minus-non-admitted median ED LOS gap.",
+  "primary_sample": "118 complete-year Type 1 acute trusts after excluding RWD and RQW, identified in the earlier reporting-comparability audit, before fitting any new models.",
+  "outcome": "Published admitted median ED LOS minus published non-admitted median ED LOS, minutes; not an individual patient contrast and not boarding time.",
+  "exposure": "Published monthly G&A occupancy rate, expressed as percentage points; effect reported per +5 percentage points.",
+  "primary_formula": "median_los_gap_minutes ~ occupancy_pp + log_volume + C(provider_code) + C(month)",
+  "inference": "Equal provider-month weights; provider-clustered CRV1 standard errors; t inference with G-1 degrees of freedom; two-sided 95% CI and p value.",
+  "exclusions": "No exclusion based on outcome magnitude, negative gaps, statistical significance or influence diagnostics.",
+  "checks": [
+    "All 120 complete trusts",
+    "ECDS/MSitAE 80-120% every month (analyst-selected)",
+    "No volume adjustment",
+    "Use MSitAE rather than ECDS volume as control",
+    "At least 100 LOS-eligible admitted visits every month (precision sensitivity, not NHS standard)",
+    "Previous-month occupancy"
+  ],
+  "unit_of_analysis": "Provider-month. Bed classification identifies trusts with Type 1 EDs; CQI outcomes retain the provider-level published department scope."
+}

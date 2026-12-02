@@ -1,0 +1,13 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Run folders written by run_all.sh
+out/
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/

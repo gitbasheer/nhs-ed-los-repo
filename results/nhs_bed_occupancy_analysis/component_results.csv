@@ -1,0 +1,4 @@
+﻿model,outcome,observations,providers,minutes_per_5pp_occupancy,ci95_low_minutes,ci95_high_minutes,p_value_two_sided,beta_minutes_per_1pp,cluster_se_per_1pp,cluster_inference_df,formula
+Admitted median,median_los_admitted_minutes,1416,118,31.663098697205328,8.36552509097678,54.96067230343388,0.008154169462073597,6.332619739441066,2.3527583988703213,117,median_los_admitted_minutes ~ occupancy_pp + log_volume + C(provider_code) + C(month)
+Non-admitted median,median_los_nonadmitted_minutes,1416,118,5.530051358888138,1.7352696765589788,9.324833041217298,0.004646545409017442,1.1060102717776277,0.38322464930821143,117,median_los_nonadmitted_minutes ~ occupancy_pp + log_volume + C(provider_code) + C(month)
+Admitted minus non-admitted gap,median_los_gap_minutes,1416,118,26.13304733831719,1.8965089433215665,50.36958573331282,0.03481195672629874,5.2266094676634385,2.447581891237124,117,median_los_gap_minutes ~ occupancy_pp + log_volume + C(provider_code) + C(month)

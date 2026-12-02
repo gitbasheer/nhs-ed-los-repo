@@ -1,0 +1,13 @@
+{
+  "independent_numpy_coefficient_check": "passed",
+  "independent_numpy_provider_clustered_se_check": "passed",
+  "primary_source_numeric_checks": 11328,
+  "primary_source_mismatches": 0,
+  "duplicate_source_keys": 0,
+  "source_bed_provider_months": 1452,
+  "primary_rows": 1416,
+  "primary_trusts": 118,
+  "full_regression_parameter_count": 131,
+  "negative_gaps_retained": 91,
+  "interpretation": "Negative gaps compare distinct group medians and are not treated as impossible values."
+}

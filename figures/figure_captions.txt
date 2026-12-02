@@ -1,0 +1,19 @@
+Figure2_volume_within_provider.png (deck slide 11)
+Caption: Within-provider association between monthly daily attendance and median A&E length of stay, 170 NHS England providers, April 2025 to March 2026 (2,040 provider-months). Axes show deviations after removing provider and calendar-month effects. Line: fixed-effects estimate, -0.03 min per 10% higher attendance (95% CI -1.15 to 1.08; provider-clustered, t with 169 df). Plot shows the central 98% of points (1,998); the model uses all 2,040. Association only.
+Alt text: Scatter of grey points centered on zero with ten black bin means lying on a flat red line; the red confidence band is narrow and horizontal, showing no clear relationship between busier months and longer stays.
+
+Figure6_occupancy_gap_within_provider.png (deck slide 12)
+Caption: Within-provider association between general and acute bed occupancy and the admitted minus non-admitted median A&E stay gap, 118 trusts (1,416 provider-months). Axes show deviations after removing provider and calendar-month effects and log daily attendance. Line: 26.1 min per 5 percentage points (95% CI 1.9 to 50.4); axis is per 1 point. All points shown. Exploratory association, not a measure of boarding.
+Alt text: Grey scatter of 1,416 points with a red upward-sloping line and a red confidence band that widens away from zero, showing wider stay gaps in months with higher occupancy.
+
+Figure7_admitted_vs_nonadmitted.png (deck slide 13)
+Caption: Change in median A&E stay per 5 percentage points higher bed occupancy, from separate fixed-effects models on the same 1,416 provider-months: admitted median, non-admitted median, and their difference (red). Points are estimates; bars are provider-clustered 95% CIs.
+Alt text: Three horizontal confidence intervals: admitted around 32 minutes with a wide interval, non-admitted around 6 minutes with a narrow interval, and the red difference around 26 minutes with a wide interval that stays above zero.
+
+Figure4_volume_sensitivity_RESULTS_TEXT_models.png (deck slide 14)
+Caption: Minutes of median A&E stay per 10% higher daily attendance in the primary model (red) and five alternative samples or volume measures (109 to 177 providers). Points are fixed-effects estimates; bars are provider-clustered 95% CIs (t with G-1 df). Every interval includes zero.
+Alt text: Six horizontal confidence intervals all crossing the dotted zero line; estimates range from about -3.7 to 1.0 minutes.
+
+Figure8_occupancy_sensitivity.png (deck slide 14)
+Caption: Admitted minus non-admitted median A&E stay gap per 5 percentage points higher occupancy: primary model (red) and six sensitivity analyses. The 80-120% coverage rule is an analyst-selected sensitivity rule, not an NHS standard. Points are estimates; bars are provider-clustered 95% CIs.
+Alt text: Seven horizontal confidence intervals; most center near 23 to 28 minutes and stay above zero, while the coverage rule (about 15) and previous-month occupancy (about 5) intervals cross zero.

@@ -1,0 +1,115 @@
+{
+  "flagged_records": 42,
+  "flagged_providers": 11,
+  "source_checks": 252,
+  "source_mismatches": 0,
+  "extreme_flag_rule": "Outside the 1st/99th percentiles of provider/month-adjusted log daily ECDS volume; not a data-error rule.",
+  "cutoffs_log_volume_x100": [
+    -27.40721451160998,
+    29.348587787050068
+  ],
+  "flagged_exposure_variation_share_pct": 90.07725786232635,
+  "category_counts": {
+    "large_change_no_comparator": 21,
+    "cross_source_scope_concern": 11,
+    "mixed_corroboration": 4,
+    "no_comparator_unresolved": 4,
+    "cross_source_supported": 2
+  },
+  "confirmed_errors": 0,
+  "interpretation": "No copying/transformation errors found. Several series have substantial reporting/scope concerns. No record-specific official correction was located; confirmed_errors=0 does not mean all records are valid.",
+  "raw_source_sha256": "fd14ae027dd6392bb947e741b6d06d3be4edf012c92cd7b7e51aaac2a379d217",
+  "input_sha256": "5a48c6d7f249db988cdebe8631cf5633f26c25c24644e13ed24688baa7aa2e10",
+  "sensitivity_results": [
+    {
+      "model": "All 170 providers",
+      "providers": 170,
+      "observations": 2040,
+      "exposure": "log_volume",
+      "minutes_per_10pct_more_volume": -0.034056382778993255,
+      "ci95_low_minutes": -1.1479281282840084,
+      "ci95_high_minutes": 1.0798153627260219,
+      "p_value": 0.9519420757143255
+    },
+    {
+      "model": "Exclude NEMS",
+      "providers": 169,
+      "observations": 2028,
+      "exposure": "log_volume",
+      "minutes_per_10pct_more_volume": -1.8345868442024391,
+      "ci95_low_minutes": -3.722222677846717,
+      "ci95_high_minutes": 0.05304898944183829,
+      "p_value": 0.05671730479676132
+    },
+    {
+      "model": "Exclude 2 unexplained large-change providers",
+      "providers": 168,
+      "observations": 2016,
+      "exposure": "log_volume",
+      "minutes_per_10pct_more_volume": -0.9460506507821479,
+      "ci95_low_minutes": -3.524908058298866,
+      "ci95_high_minutes": 1.6328067567345705,
+      "p_value": 0.46992024376733776
+    },
+    {
+      "model": "Exclude 6 providers with strongest concerns",
+      "providers": 164,
+      "observations": 1968,
+      "exposure": "log_volume",
+      "minutes_per_10pct_more_volume": -1.7583250666804713,
+      "ci95_low_minutes": -4.712761121720067,
+      "ci95_high_minutes": 1.1961109883591245,
+      "p_value": 0.24163139524317334
+    },
+    {
+      "model": "Exclude 7 providers including mixed coverage",
+      "providers": 163,
+      "observations": 1956,
+      "exposure": "log_volume",
+      "minutes_per_10pct_more_volume": -1.9830668051828824,
+      "ci95_low_minutes": -5.205878495970517,
+      "ci95_high_minutes": 1.2397448856047528,
+      "p_value": 0.22610126040521306
+    },
+    {
+      "model": "Stress test: exclude all 11 flagged providers",
+      "providers": 159,
+      "observations": 1908,
+      "exposure": "log_volume",
+      "minutes_per_10pct_more_volume": -2.297792517794399,
+      "ci95_low_minutes": -6.280058979702237,
+      "ci95_high_minutes": 1.6844739441134389,
+      "p_value": 0.2561608949589604
+    },
+    {
+      "model": "Use MSitAE volume (positive all 12 months)",
+      "providers": 147,
+      "observations": 1764,
+      "exposure": "log_msitae",
+      "minutes_per_10pct_more_volume": 1.0149449998273041,
+      "ci95_low_minutes": -1.339930543465799,
+      "ci95_high_minutes": 3.3698205431204076,
+      "p_value": 0.3957203283960047
+    },
+    {
+      "model": "Coverage 80-120% in every month",
+      "providers": 109,
+      "observations": 1308,
+      "exposure": "log_volume",
+      "minutes_per_10pct_more_volume": 0.8323400325064222,
+      "ci95_low_minutes": -1.8985700445438605,
+      "ci95_high_minutes": 3.563250109556705,
+      "p_value": 0.5470199022440367
+    },
+    {
+      "model": "Type 1 present; exclude 7 concern providers",
+      "providers": 120,
+      "observations": 1440,
+      "exposure": "log_volume",
+      "minutes_per_10pct_more_volume": -4.698523455435848,
+      "ci95_low_minutes": -10.13060016482804,
+      "ci95_high_minutes": 0.7335532539563457,
+      "p_value": 0.08937119448668888
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+﻿file,source,bytes,sha256
+inputs/AE2526_CQI_Open_Data_AR.csv,https://files.digital.nhs.uk/96/785BF6/AE2526_CQI_Open_Data_AR.csv,4303505,fd14ae027dd6392bb947e741b6d06d3be4edf012c92cd7b7e51aaac2a379d217
+inputs/aeqi_metadata.csv,https://files.digital.nhs.uk/2E/F6A7E1/aeqi_metadata.csv,7504,63137e005da13ec8f4cf7de8436ed43c8ff6e283b366e50acf42ed7f20f1a9f8
+inputs/bed_source_notes.txt,Notes extracted from NHS April 2025 bed source workbook,552,2329cffb24099e2e55d225a3d99d2c2799340389f4b9ee41fa3be525d0301bd8
+inputs/beds_202504.csv,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/202504-April-2025-beds-sitrep-data-finalversion-v2-CSV.csv,1464746,cf337f88cf02766176d25c178d45d1c907ac1c672d670437a220f4de5ad4b3d7
+inputs/beds_202505.csv,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/202505-May-2025-beds-sitrep-data-finalversion-v2-CSV.csv,1464699,05a573bd51b4554e3ef7a8e33285be58b7e6995c505e633077811687c61025e8
+inputs/beds_202506.csv,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/202506-June-2025-beds-sitrep-data-finalversion-v2-CSV.csv,1464667,29ac086d23199d7200c324883e039898dfe5a47b168ddc0d98f7649b6abd7af8
+inputs/beds_202507.csv,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/202507-July-2025-beds-sitrep-data-finalversion-v2-CSV.csv,1464650,46d68e15792ce59439f1e94cf93344b89ca8e77d5b030ab2702ee17d6fe6157d
+inputs/beds_202508.csv,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/202508-August-2025-beds-sitrep-data-finalversion-v2-CSV.csv,1464598,7cdc7bb8efd234c427f621d4bf2012fe4f0a63e91c2f3b105f71d57a6533fa46
+inputs/beds_202509.csv,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/202509-September-2025-beds-sitrep-data-finalversion-v2-CSV.csv,1464637,aff1da3d04d1474ede27ccbe5a6f4f0425e9d1e898f19392f5ace015430f2410
+inputs/beds_202510.csv,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/202510-October-2025-beds-sitrep-data-finalversion-v2-CSV.csv,1464709,54440961d0ca65c3a942e1fcdc5fac39e9a70779ef5bc640d8f72e0420ddea5f
+inputs/beds_202511.csv,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/202511-November-2025-beds-sitrep-data-finalversion-v2-CSV.csv,1464690,3ce07aa03492db1fcb576cae2194f3680d8d9c4a305562ba0b2606401624ea06
+inputs/beds_202512.csv,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/202512-December-2025-beds-sitrep-data-finalversion-v2-CSV.csv,1464676,d3d8dacaf07288d45124c68d8a048fd7911641d79590d699278a04d2bf603d74
+inputs/beds_202601.csv,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/202601-January-2026-beds-sitrep-data-finalversion-v2-CSV.csv,1464782,754f34019892cea39ebc7d247bc724343745c23254031f77212423569077001e
+inputs/beds_202602.csv,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/202602-February-2026-beds-sitrep-data-finalversion-v2-CSV.csv,1464778,02758a99bdef73e61373f813a1e2d014cee511cf3bf4fbf444ae89679393ed14
+inputs/beds_202603.csv,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/202603-March-2026-beds-sitrep-data-finalversion-v2-CSV.csv,1468495,0bc1486d8872a216908dc64b28c6e062c21c660f9f7e5a831af5b10c569ad1f6
+inputs/original_provider_month_2085.csv,Derived from the included annual CQI source; previous project preparation,280497,5a48c6d7f249db988cdebe8631cf5633f26c25c24644e13ed24688baa7aa2e10

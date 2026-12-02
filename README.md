@@ -1,0 +1,53 @@
+# NHS England A&E length of stay, attendance and bed occupancy, 2025-26
+
+Within providers, are busier months linked to longer median A&E stays, and is higher bed occupancy linked to a wider stay gap between admitted and non-admitted patients?
+
+- **Volume:** no clear evidence that busier months had longer median stays: -0.03 min per 10% more attendance (95% CI -1.15 to 1.08), 170 providers.
+- **Occupancy (preliminary):** +26.1 min wider admitted-minus-non-admitted gap per 5 percentage points (95% CI 1.9 to 50.4), 118 trusts; +15.0 (95% CI -4.9 to 35.0) under the 80-120% coverage rule. An association, not a cause, and not a measure of boarding time.
+
+| Finding | Estimate | 95% CI | Sample |
+|---|---|---|---|
+| Volume -> median stay | -0.03 min per 10% | -1.15 to 1.08 | 170 providers, 2,040 |
+| Occupancy -> stay gap | +26.1 min per 5 pp | 1.9 to 50.4 | 118 trusts, 1,416 |
+| Occupancy -> admitted median | +31.7 min per 5 pp | 8.4 to 55.0 | 118 trusts, 1,416 |
+| Occupancy -> non-admitted median | +5.5 min per 5 pp | 1.7 to 9.3 | 118 trusts, 1,416 |
+
+![Three horizontal confidence intervals: admitted around 32 minutes with a wide interval, non-admitted around 6 minutes with a narrow interval, and the red difference around 26 minutes with a wide interval that stays above zero.](figures/Figure7_admitted_vs_nonadmitted.png)
+
+*The wider gap comes mostly from longer admitted stays; bars are provider-clustered 95% CIs.*
+
+![Seven horizontal confidence intervals; most center near 23 to 28 minutes and stay above zero, while the coverage rule (about 15) and previous-month occupancy (about 5) intervals cross zero.](figures/Figure8_occupancy_sensitivity.png)
+
+*The occupancy estimate across sensitivity analyses; the primary model is in red.*
+
+The other three figures are in [figures/](figures/). Read the study in one page: [`study.py`](study.py).
+
+```mermaid
+flowchart LR
+    A["NHS A&E quality indicators + bed situation reports"] --> B["Link by provider and month, Apr 2025 to Mar 2026"]
+    B --> C["170 providers, 2,040 rows / 118 trusts, 1,416 rows"]
+    C --> D["Audit: 42 extreme records checked against source"]
+    D --> E["Fixed-effects models: provider + month, clustered SE"]
+    E --> F["Sensitivity checks"]
+    F --> G["Tables and figures"]
+    G --> H["Report and slides"]
+    G -.- S["105 reported numbers checked against rerun output"]
+```
+
+## Reproduce
+
+```bash
+python3.10 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+bash run_all.sh
+```
+
+## Limits
+
+The 2,085-row provider-month panel has no build script yet; it is included as a checksummed input (`data/SHA256SUMS`).
+
+## Data and credits
+
+Data: NHS England and NHS Digital, A&E Clinical Quality Indicators and bed situation reports 2025-26, Open Government Licence v3.0.
+
+Team: April, Basheer Alkhalil, Ella Cheng, Nadine. Ella Cheng wrote most of the analysis code in `src/`, included unmodified.

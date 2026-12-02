@@ -1,0 +1,4 @@
+Average number of available and occupied beds and the number of G&A beds occupied by patients who have stays of 7+, 14+ or 21+ days in hospital
+Number of available and occupied beds by bed type averaged over a complete month. Data for all acute trusts.
+Number of available and occupied beds by bed type averaged over a complete month. Data for acute trusts with a type 1 A&E department.
+Note - Numbers in this publication are rounded daily averages. There may be instances where aggregating indicators or geographies may not give the expected total.

@@ -1,0 +1,9 @@
+﻿variable,unit,definition
+ga_occupancy_rate,proportion 0-1,"Published monthly general and acute bed occupancy rate for Type 1 acute trusts; source rate, not recomputed from rounded counts"
+occupancy_pp,percentage points,100 times ga_occupancy_rate
+ga_beds_available,beds,Published rounded daily average available G&A beds over the full month
+ga_beds_occupied,beds,Published rounded daily average occupied G&A beds over the full month
+bed_provider_name,text,Bed source provider name; provider_code is used for the join
+median_los_gap_minutes,minutes,Published admitted median ED LOS minus published non-admitted median ED LOS; not boarding time
+log_volume,natural logarithm,Natural log of ECDS monthly visits divided by days in month
+log_msitae_volume,natural logarithm,Natural log of MSitAE monthly visits divided by days in month; used only as alternative volume control
