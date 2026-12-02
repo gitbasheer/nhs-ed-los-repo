@@ -1,6 +1,6 @@
 Figure2_volume_within_provider.png (deck slide 11)
 Caption: Within-provider association between monthly daily attendance and median A&E length of stay, 170 NHS England providers, April 2025 to March 2026 (2,040 provider-months). Axes show deviations after removing provider and calendar-month effects. Line: fixed-effects estimate, -0.03 min per 10% higher attendance (95% CI -1.15 to 1.08; provider-clustered, t with 169 df). Plot shows the central 98% of points (1,998); the model uses all 2,040. Association only.
-Alt text: Scatter of grey points centered on zero with ten black bin means lying on a flat red line; the red confidence band is narrow and horizontal, showing no clear relationship between busier months and longer stays.
+Alt text: Scatter of grey points centered on zero with ten black bin means lying on a flat red line; the red confidence band is narrow and horizontal, showing no clear evidence that busier months had longer stays.
 
 Figure6_occupancy_gap_within_provider.png (deck slide 12)
 Caption: Within-provider association between general and acute bed occupancy and the admitted minus non-admitted median A&E stay gap, 118 trusts (1,416 provider-months). Axes show deviations after removing provider and calendar-month effects and log daily attendance. Line: 26.1 min per 5 percentage points (95% CI 1.9 to 50.4); axis is per 1 point. All points shown. Exploratory association, not a measure of boarding.

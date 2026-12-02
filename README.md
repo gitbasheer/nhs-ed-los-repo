@@ -2,8 +2,7 @@
 
 Within providers, are busier months linked to longer median A&E stays, and higher bed occupancy to a wider admitted versus non-admitted stay gap?
 
-- **Volume:** no clear evidence of longer median stays in busier months: -0.03 min per 10% more attendance (95% CI -1.15 to 1.08), 170 providers.
-- **Occupancy (preliminary):** +26.1 min wider admitted-minus-non-admitted gap per 5 points (95% CI 1.9 to 50.4), 118 trusts; +15.0 (95% CI -4.9 to 35.0) under the 80-120% coverage rule. Association, not cause; not boarding time.
+**In plain words:** Using a year of public NHS data, we compared each of 170 A&E services in England, from major emergency departments to minor injury units, with itself month by month. We did not find clear evidence that busier months meant longer stays, though that does not prove there is no link. In 118 hospital trusts, in months when 5 more beds in 100 were full, the typical stay for admitted patients was about half an hour longer, and for other patients about 5 minutes longer. This is an early finding: it shrank and became uncertain when we kept only services whose two official attendance counts roughly agreed.
 
 | Finding | Estimate | 95% CI | Sample |
 |---|---|---|---|
@@ -11,6 +10,9 @@ Within providers, are busier months linked to longer median A&E stays, and highe
 | Occupancy -> stay gap | +26.1 min per 5 pp | 1.9 to 50.4 | 118 trusts, 1,416 |
 | Occupancy -> admitted median | +31.7 min per 5 pp | 8.4 to 55.0 | 118 trusts, 1,416 |
 | Occupancy -> non-admitted median | +5.5 min per 5 pp | 1.7 to 9.3 | 118 trusts, 1,416 |
+| Occupancy -> stay gap, 80-120% coverage rule | +15.0 min per 5 pp | -4.9 to 35.0 | 90 trusts, 1,080 |
+
+Associations, not causes; the gap is a difference between two group medians, not boarding time.
 
 ![Three horizontal confidence intervals: admitted around 32 minutes with a wide interval, non-admitted around 6 minutes with a narrow interval, and the red difference around 26 minutes with a wide interval that stays above zero.](figures/Figure7_admitted_vs_nonadmitted.png)
 
@@ -64,13 +66,15 @@ exit=0
 
 *Clean run on 1 December 2026 (macOS, Python 3.10.22, commit 5101561), abridged; record in [docs/run_record_2026-12-01.md](docs/run_record_2026-12-01.md).*
 
+On other platforms tables match within 1e-9 and figure files differ in bytes (reported as a warning); exit status is still 0.
+
 ## Limits
 
-`src/scripts/build_panel.py` builds Basheer's independent volume panel. The main analysis's 2,085-row panel has no build script yet; it is a checksummed input (`data/SHA256SUMS`).
+`src/scripts/build_panel.py` builds Basheer's independent volume panel. The main analysis's 2,085-row panel has no build script yet; it is a checksummed input (`data/SHA256SUMS`). The two NHS attendance counts (ECDS and SitRep) differ for some providers; 37 of 42 audited extreme records fell outside 80-120% agreement.
 
 ## Data and credits
 
-Data: NHS England A&E Clinical Quality Indicators and bed situation reports 2025-26, Open Government Licence v3.0.
+Data: NHS England A&E Clinical Quality Indicators and bed situation reports 2025-26. The NHS data remain under the Open Government Licence v3.0; the code is under the MIT License ([LICENSE](LICENSE)).
 
 Team: April, Basheer Alkhalil, Ella Cheng, Nadine. Ella Cheng wrote most of the analysis code in `src/`, included unmodified.
 

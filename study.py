@@ -25,8 +25,8 @@ def within_provider(df, outcome, exposure, per, controls=""):
 
 
 # Provider-months with all 12 months of published medians (2,040 rows, 170 providers).
-ed = pd.read_csv(DATA / "nhs_ed_analysis/NHS_ED_Provider_Month_2025_26.csv", dtype={"provider_code": str})
-ed = ed[ed.complete_12_months.eq(1)].assign(log_volume=lambda d: np.log(d.visits_per_day))
+ae = pd.read_csv(DATA / "nhs_ed_analysis/NHS_ED_Provider_Month_2025_26.csv", dtype={"provider_code": str})
+ae = ae[ae.complete_12_months.eq(1)].assign(log_volume=lambda d: np.log(d.visits_per_day))
 
 # Monthly G&A occupancy for Type 1 trusts, from the 12 NHS bed situation reports.
 beds = pd.concat(
@@ -37,7 +37,7 @@ beds = beds.assign(provider_code=beds["Org Code"].str.strip(),
                    occupancy_pp=100 * pd.to_numeric(beds.Value, errors="coerce"))[["provider_code", "month", "occupancy_pp"]]
 
 # Link by provider and month; keep complete years; drop RWD and RQW (earlier reporting audit).
-bed = (ed.merge(beds, on=["provider_code", "month"])
+bed = (ae.merge(beds, on=["provider_code", "month"])
          .dropna(subset=["occupancy_pp", "median_los_admitted_minutes", "median_los_nonadmitted_minutes"])
          .query("0 < occupancy_pp <= 100")
          .assign(gap=lambda d: d.median_los_admitted_minutes - d.median_los_nonadmitted_minutes))
@@ -46,7 +46,7 @@ covered = bed.groupby("provider_code").ecds_to_msitae_pct.transform(lambda s: s.
 
 PER_10PCT, PER_5PP, VOLUME = np.log(1.1), 5, " + log_volume"
 results = {
-    "Volume -> median stay (min per 10%)":           within_provider(ed, "median_los_minutes", "log_volume", PER_10PCT),
+    "Volume -> median stay (min per 10%)":           within_provider(ae, "median_los_minutes", "log_volume", PER_10PCT),
     "Occupancy -> stay gap (min per 5 pp)":          within_provider(bed, "gap", "occupancy_pp", PER_5PP, VOLUME),
     "Occupancy -> admitted median":                  within_provider(bed, "median_los_admitted_minutes", "occupancy_pp", PER_5PP, VOLUME),
     "Occupancy -> non-admitted median":              within_provider(bed, "median_los_nonadmitted_minutes", "occupancy_pp", PER_5PP, VOLUME),

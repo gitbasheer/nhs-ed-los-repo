@@ -149,7 +149,7 @@ def main():
            f"higher attendance (95% CI {prim['ci95_low_t']:.2f} to {prim['ci95_high_t']:.2f}; provider-clustered, t with 169 df). "
            f"Plot shows the central 98% of points ({n_shown:,}); the model uses all 2,040. Association only.",
            "Scatter of grey points centered on zero with ten black bin means lying on a flat red line; "
-           "the red confidence band is narrow and horizontal, showing no clear relationship between busier months and longer stays.")
+           "the red confidence band is narrow and horizontal, showing no clear evidence that busier months had longer stays.")
 
     # --- Slide 12: within-provider occupancy vs admitted minus non-admitted gap ---
     bed = one_row(t["bed_models"], "Primary: exclude prior reporting concerns")
