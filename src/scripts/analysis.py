@@ -36,8 +36,10 @@ SITREP = ROOT / "raw" / "sitrep"
 # extreme records (8 providers, leaving 162).
 MIN_EXTREME_RECORDS = 2
 
+# Arial where installed; matplotlib's bundled DejaVu Sans otherwise (avoids findfont warnings).
+HAS_ARIAL = any(f.name == "Arial" for f in matplotlib.font_manager.fontManager.ttflist)
 plt.rcParams.update({
-    "font.family": "Arial",
+    "font.family": "Arial" if HAS_ARIAL else "DejaVu Sans",
     "font.size": 11,
     "axes.spines.top": False,
     "axes.spines.right": False,

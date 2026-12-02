@@ -19,3 +19,5 @@ to the output file, row and script line that produce it.
 Limits: the 2,085-row provider-month panel (`data/nhs_ed_analysis/NHS_ED_Provider_Month_2025_26.csv`)
 has no build script yet; it is included as a checksummed input. Download dates of the source
 files were not recorded.
+
+AI assistance was used to build the reproducibility package and checks; the analysis and conclusions are the team's.

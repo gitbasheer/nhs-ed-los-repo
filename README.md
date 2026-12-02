@@ -1,9 +1,9 @@
 # NHS England A&E length of stay, attendance and bed occupancy, 2025-26
 
-Within providers, are busier months linked to longer median A&E stays, and is higher bed occupancy linked to a wider stay gap between admitted and non-admitted patients?
+Within providers, are busier months linked to longer median A&E stays, and higher bed occupancy to a wider admitted versus non-admitted stay gap?
 
-- **Volume:** no clear evidence that busier months had longer median stays: -0.03 min per 10% more attendance (95% CI -1.15 to 1.08), 170 providers.
-- **Occupancy (preliminary):** +26.1 min wider admitted-minus-non-admitted gap per 5 percentage points (95% CI 1.9 to 50.4), 118 trusts; +15.0 (95% CI -4.9 to 35.0) under the 80-120% coverage rule. An association, not a cause, and not a measure of boarding time.
+- **Volume:** no clear evidence of longer median stays in busier months: -0.03 min per 10% more attendance (95% CI -1.15 to 1.08), 170 providers.
+- **Occupancy (preliminary):** +26.1 min wider admitted-minus-non-admitted gap per 5 points (95% CI 1.9 to 50.4), 118 trusts; +15.0 (95% CI -4.9 to 35.0) under the 80-120% coverage rule. Association, not cause; not boarding time.
 
 | Finding | Estimate | 95% CI | Sample |
 |---|---|---|---|
@@ -20,7 +20,7 @@ Within providers, are busier months linked to longer median A&E stays, and is hi
 
 *The occupancy estimate across sensitivity analyses; the primary model is in red.*
 
-The other three figures are in [figures/](figures/). Read the study in one page: [`study.py`](study.py).
+Other three figures: [figures/](figures/). The study on one page: [`study.py`](study.py).
 
 ```mermaid
 flowchart LR
@@ -44,10 +44,12 @@ bash run_all.sh
 
 ## Limits
 
-The 2,085-row provider-month panel has no build script yet; it is included as a checksummed input (`data/SHA256SUMS`).
+`src/scripts/build_panel.py` builds Basheer's independent volume panel. The main analysis's 2,085-row panel has no build script yet; it is a checksummed input (`data/SHA256SUMS`).
 
 ## Data and credits
 
-Data: NHS England and NHS Digital, A&E Clinical Quality Indicators and bed situation reports 2025-26, Open Government Licence v3.0.
+Data: NHS England A&E Clinical Quality Indicators and bed situation reports 2025-26, Open Government Licence v3.0.
 
 Team: April, Basheer Alkhalil, Ella Cheng, Nadine. Ella Cheng wrote most of the analysis code in `src/`, included unmodified.
+
+AI assistance was used to build the reproducibility package and checks; the analysis and conclusions are the team's.

@@ -7,10 +7,12 @@
 #   0. Verify every input file in data/ against data/SHA256SUMS.
 #   1. Copy src/ code and data/ inputs into a new folder out/run_<timestamp>/ (gitignored),
 #      in the folder layout the analysis scripts expect. The scripts are not modified.
-#   2. Run the eight stages in dependency order.
+#   2. Run the eight stages in dependency order. Ella's bed analysis runs through
+#      src/reproduce/run_script.py, which leaves the script unchanged and only quiets
+#      matplotlib's font warnings when Arial is not installed.
 #   3. Check: (a) 105 numbers quoted in the report and slides against the rerun outputs,
 #      (b) every rerun table against results/, (c) the results manifest against
-#      results/results_manifest.csv, (d) study.py's five estimates against results/,
+#      results/results_manifest.csv (hash fields of figure rows excluded), (d) study.py's five estimates against results/,
 #      (e) the five deck figures against figures/figure_manifest.json.
 # Exit status 0 means (a)-(d) all match. Figure hashes (e) depend on fonts and platform,
 # so a mismatch there is reported as a warning only.
@@ -64,7 +66,7 @@ run "2/8 Source audit (src/nhs_ed_audit/audit.py)" \
 run "3/8 Rebuild bed-matched input from the 12 bed files (prepare_matched_input.py)" \
     "$PYTHON" "$PKG/nhs_bed_occupancy_analysis/prepare_matched_input.py"
 run "4/8 Bed occupancy analysis on the rebuilt input (analyze.py)" \
-    bash -c "cd '$PKG/nhs_bed_occupancy_analysis' && '$PYTHON' analyze.py --input reconstructed_matched_input.csv --output ."
+    bash -c "cd '$PKG/nhs_bed_occupancy_analysis' && '$PYTHON' '$ROOT/src/reproduce/run_script.py' analyze.py --input reconstructed_matched_input.csv --output ."
 run "5/8 Independent bed validation (validate_workspace_analysis.py)" \
     "$PYTHON" "$PKG/nhs_bed_occupancy_analysis/validate_workspace_analysis.py"
 run "6/8 Volume sensitivity table and Table 1 (src/verify_results.py)" \
@@ -83,11 +85,9 @@ status=${PIPESTATUS[0]}
 
 log "Check: results manifest"
 "$PYTHON" "$ROOT/src/reproduce/make_manifest.py" --run "$RUN" 2>&1 | tee -a "$RUN/run_log.txt"
-if cmp -s "$RUN/results_manifest.csv" "$ROOT/results/results_manifest.csv"; then
-  echo "results_manifest.csv identical to results/results_manifest.csv" | tee -a "$RUN/run_log.txt"
-else
-  echo "results_manifest.csv DIFFERS from results/results_manifest.csv" | tee -a "$RUN/run_log.txt"; status=1
-fi
+# Number rows fully; figure rows without their font/platform-dependent hash fields.
+"$PYTHON" "$ROOT/src/reproduce/check_manifest.py" "$RUN/results_manifest.csv" "$ROOT/results/results_manifest.csv" 2>&1 | tee -a "$RUN/run_log.txt"
+[ "${PIPESTATUS[0]}" -eq 0 ] || status=1
 
 log "Check: study.py gives the same estimates as the full pipeline"
 "$PYTHON" "$ROOT/src/reproduce/check_study.py" 2>&1 | tee -a "$RUN/run_log.txt"

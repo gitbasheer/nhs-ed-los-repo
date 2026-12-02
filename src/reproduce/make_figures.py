@@ -21,13 +21,16 @@ matplotlib.use("Agg")                      # headless: no window needed
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib import font_manager
 from matplotlib.lines import Line2D
 from scipy import stats
 
 # --- Shared style (sampled from the deck: highlight red #B31B1B, near-black #2D2E2D) ---
 RED, INK, GREY = "#B31B1B", "#2D2E2D", "#9A9A9A"
+# Arial as in the deck; matplotlib's bundled DejaVu Sans where Arial is not installed (no findfont warnings).
+HAS_ARIAL = any(f.name == "Arial" for f in font_manager.fontManager.ttflist)
 plt.rcParams.update({
-    "font.family": ["Arial", "DejaVu Sans"],   # Arial as in the deck; DejaVu if Arial is missing
+    "font.family": ["Arial", "DejaVu Sans"] if HAS_ARIAL else ["DejaVu Sans"],
     "font.size": 15, "axes.labelsize": 15, "xtick.labelsize": 15, "ytick.labelsize": 15,
     "legend.fontsize": 15, "text.color": INK, "axes.labelcolor": INK,
     "xtick.color": INK, "ytick.color": INK, "axes.edgecolor": INK,
