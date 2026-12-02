@@ -42,6 +42,28 @@ python3.10 -m venv .venv
 bash run_all.sh
 ```
 
+```
+$ bash run_all.sh; echo "exit=$?"
+=== Verifying input checksums (data/SHA256SUMS)
+All 37 input files match.
+...
+Committed-results comparison (compare_shipped.csv):
+  IDENTICAL              37
+
+Deck/report numbers (claims_check.csv): 105 of 105 match
+...
+results_manifest.csv matches results/: 105 number rows, 5 figure rows (hash fields excluded)
+...
+study.py: 5 of 5 estimates match results/
+...
+5 of 5 deck figures byte-identical to figures/
+
+=== [21:23:30] Done (exit 0). Outputs in out/run_20261201_212254
+exit=0
+```
+
+*Clean run on 1 December 2026 (macOS, Python 3.10.22, commit 5101561), abridged; record in [docs/run_record_2026-12-01.md](docs/run_record_2026-12-01.md).*
+
 ## Limits
 
 `src/scripts/build_panel.py` builds Basheer's independent volume panel. The main analysis's 2,085-row panel has no build script yet; it is a checksummed input (`data/SHA256SUMS`).

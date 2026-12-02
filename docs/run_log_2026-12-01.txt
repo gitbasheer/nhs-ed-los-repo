@@ -1,0 +1,203 @@
+# Full log of the 2026-12-01 verification run (run_all.sh output as written to out/run_20261201_212254/run_log.txt).
+# Absolute paths shortened to repo-relative paths; nothing else changed. Summary: docs/run_record_2026-12-01.md
+
+{"model": "Pooled association", "observations": 2040, "providers": 170, "exposure": "log_volume", "provider_fixed_effects": false, "month_fixed_effects": false, "minutes_per_10pct_more_volume": 2.0428137025006423, "ci95_low_minutes": 0.9015188284164423, "ci95_high_minutes": 3.184108576584842, "p_value": 0.0005290745866218949, "beta_minutes_per_log_unit": 21.433321253769627, "cluster_se_per_log_unit": 6.065817377310678, "cluster_inference_df": 169, "formula": "median_los_minutes ~ log_volume"}
+{"model": "Provider effects only", "observations": 2040, "providers": 170, "exposure": "log_volume", "provider_fixed_effects": true, "month_fixed_effects": false, "minutes_per_10pct_more_volume": -0.020476888544494795, "ci95_low_minutes": -1.1464256053965536, "ci95_high_minutes": 1.105471828307564, "p_value": 0.9714031378907009, "beta_minutes_per_log_unit": -0.21484471634126123, "cluster_se_per_log_unit": 5.984254768621701, "cluster_inference_df": 169, "formula": "median_los_minutes ~ log_volume + C(provider_code)"}
+{"model": "Primary: provider + month effects", "observations": 2040, "providers": 170, "exposure": "log_volume", "provider_fixed_effects": true, "month_fixed_effects": true, "minutes_per_10pct_more_volume": -0.034056382778993255, "ci95_low_minutes": -1.1479281282840084, "ci95_high_minutes": 1.0798153627260219, "p_value": 0.9519420757143255, "beta_minutes_per_log_unit": -0.35732156679288796, "cluster_se_per_log_unit": 5.920067410625405, "cluster_inference_df": 169, "formula": "median_los_minutes ~ log_volume + C(provider_code) + C(month)"}
+{"model": "All available provider-months", "observations": 2085, "providers": 177, "exposure": "log_volume", "provider_fixed_effects": true, "month_fixed_effects": true, "minutes_per_10pct_more_volume": 0.004192913290162413, "ci95_low_minutes": -1.0105201138498723, "ci95_high_minutes": 1.0189059404301972, "p_value": 0.9935026588314011, "beta_minutes_per_log_unit": 0.04399229231096413, "cluster_se_per_log_unit": 5.394600011948963, "cluster_inference_df": 176, "formula": "median_los_minutes ~ log_volume + C(provider_code) + C(month)"}
+{"model": "Coverage 80-120% in all 12 months", "observations": 1308, "providers": 109, "exposure": "log_volume", "provider_fixed_effects": true, "month_fixed_effects": true, "minutes_per_10pct_more_volume": 0.8323400325064222, "ci95_low_minutes": -1.8985700445438605, "ci95_high_minutes": 3.563250109556705, "p_value": 0.5470199022440367, "beta_minutes_per_log_unit": 8.732960468810832, "cluster_se_per_log_unit": 14.455278026898993, "cluster_inference_df": 108, "formula": "median_los_minutes ~ log_volume + C(provider_code) + C(month)"}
+{"model": "MSitAE volume, positive in all months", "observations": 1764, "providers": 147, "exposure": "log_msitae", "provider_fixed_effects": true, "month_fixed_effects": true, "minutes_per_10pct_more_volume": 1.0149449998273041, "ci95_low_minutes": -1.339930543465799, "ci95_high_minutes": 3.3698205431204076, "p_value": 0.3957203283960047, "beta_minutes_per_log_unit": 10.648862502526184, "cluster_se_per_log_unit": 12.501604840290204, "cluster_inference_df": 146, "formula": "median_los_minutes ~ log_msitae + C(provider_code) + C(month)"}
+{"model": "Adjusted volume 1st-99th percentile", "observations": 1998, "providers": 169, "exposure": "log_volume", "provider_fixed_effects": true, "month_fixed_effects": true, "minutes_per_10pct_more_volume": -1.3923129344870948, "ci95_low_minutes": -4.8015601405406665, "ci95_high_minutes": 2.0169342715664773, "p_value": 0.42124222891514695, "beta_minutes_per_log_unit": -14.608229019665696, "cluster_se_per_log_unit": 18.118878576262247, "cluster_inference_df": 168, "formula": "median_los_minutes ~ log_volume + C(provider_code) + C(month)"}
+SUMMARY {
+  "sample_choice": "Primary analysis uses the 170 providers with all 12 months. All 177 providers are a sensitivity analysis.",
+  "observations": 2040,
+  "providers": 170,
+  "period": [
+    "2025-04",
+    "2026-03"
+  ],
+  "pooled_pearson_raw_volume_los": 0.14627245336185496,
+  "pooled_spearman_volume_los": 0.29243163095873387,
+  "between_provider_pearson": 0.15121414584671142,
+  "within_provider_pearson_log_volume": -0.0031072660893316437,
+  "provider_and_month_adjusted_pearson": -0.005271632991182279,
+  "figure2_displayed_observations": 1998,
+  "extreme_2pct_exposure_share_of_residual_squares": 0.9007725786232634,
+  "primary_model": {
+    "model": "Primary: provider + month effects",
+    "observations": 2040,
+    "providers": 170,
+    "exposure": "log_volume",
+    "provider_fixed_effects": true,
+    "month_fixed_effects": true,
+    "minutes_per_10pct_more_volume": -0.034056382778993255,
+    "ci95_low_minutes": -1.1479281282840084,
+    "ci95_high_minutes": 1.0798153627260219,
+    "p_value": 0.9519420757143255,
+    "beta_minutes_per_log_unit": -0.35732156679288796,
+    "cluster_se_per_log_unit": 5.920067410625405,
+    "cluster_inference_df": 169,
+    "formula": "median_los_minutes ~ log_volume + C(provider_code) + C(month)"
+  },
+  "sensitivity_models": [
+    {
+      "model": "All available provider-months",
+      "observations": 2085,
+      "providers": 177,
+      "exposure": "log_volume",
+      "provider_fixed_effects": true,
+      "month_fixed_effects": true,
+      "minutes_per_10pct_more_volume": 0.004192913290162413,
+      "ci95_low_minutes": -1.0105201138498723,
+      "ci95_high_minutes": 1.0189059404301972,
+      "p_value": 0.9935026588314011,
+      "beta_minutes_per_log_unit": 0.04399229231096413,
+      "cluster_se_per_log_unit": 5.394600011948963,
+      "cluster_inference_df": 176,
+      "formula": "median_los_minutes ~ log_volume + C(provider_code) + C(month)"
+    },
+    {
+      "model": "Coverage 80-120% in all 12 months",
+      "observations": 1308,
+      "providers": 109,
+      "exposure": "log_volume",
+      "provider_fixed_effects": true,
+      "month_fixed_effects": true,
+      "minutes_per_10pct_more_volume": 0.8323400325064222,
+      "ci95_low_minutes": -1.8985700445438605,
+      "ci95_high_minutes": 3.563250109556705,
+      "p_value": 0.5470199022440367,
+      "beta_minutes_per_log_unit": 8.732960468810832,
+      "cluster_se_per_log_unit": 14.455278026898993,
+      "cluster_inference_df": 108,
+      "formula": "median_los_minutes ~ log_volume + C(provider_code) + C(month)"
+    },
+    {
+      "model": "MSitAE volume, positive in all months",
+      "observations": 1764,
+      "providers": 147,
+      "exposure": "log_msitae",
+      "provider_fixed_effects": true,
+      "month_fixed_effects": true,
+      "minutes_per_10pct_more_volume": 1.0149449998273041,
+      "ci95_low_minutes": -1.339930543465799,
+      "ci95_high_minutes": 3.3698205431204076,
+      "p_value": 0.3957203283960047,
+      "beta_minutes_per_log_unit": 10.648862502526184,
+      "cluster_se_per_log_unit": 12.501604840290204,
+      "cluster_inference_df": 146,
+      "formula": "median_los_minutes ~ log_msitae + C(provider_code) + C(month)"
+    },
+    {
+      "model": "Adjusted volume 1st-99th percentile",
+      "observations": 1998,
+      "providers": 169,
+      "exposure": "log_volume",
+      "provider_fixed_effects": true,
+      "month_fixed_effects": true,
+      "minutes_per_10pct_more_volume": -1.3923129344870948,
+      "ci95_low_minutes": -4.8015601405406665,
+      "ci95_high_minutes": 2.0169342715664773,
+      "p_value": 0.42124222891514695,
+      "beta_minutes_per_log_unit": -14.608229019665696,
+      "cluster_se_per_log_unit": 18.118878576262247,
+      "cluster_inference_df": 168,
+      "formula": "median_los_minutes ~ log_volume + C(provider_code) + C(month)"
+    }
+  ],
+  "missing_optional_admitted_los_balanced": 210,
+  "source_sha256": "5a48c6d7f249db988cdebe8631cf5633f26c25c24644e13ed24688baa7aa2e10",
+  "versions": {
+    "python": "3.10.22",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.10.9"
+  }
+}
+Saved four PNG/PDF figure pairs and model tables.
+{"model": "All 170 providers", "providers": 170, "observations": 2040, "exposure": "log_volume", "minutes_per_10pct_more_volume": -0.034056382778993255, "ci95_low_minutes": -1.1479281282840084, "ci95_high_minutes": 1.0798153627260219, "p_value": 0.9519420757143255}
+{"model": "Exclude NEMS", "providers": 169, "observations": 2028, "exposure": "log_volume", "minutes_per_10pct_more_volume": -1.8345868442024391, "ci95_low_minutes": -3.722222677846717, "ci95_high_minutes": 0.05304898944183829, "p_value": 0.05671730479676132}
+{"model": "Exclude 2 unexplained large-change providers", "providers": 168, "observations": 2016, "exposure": "log_volume", "minutes_per_10pct_more_volume": -0.9460506507821479, "ci95_low_minutes": -3.524908058298866, "ci95_high_minutes": 1.6328067567345705, "p_value": 0.46992024376733776}
+{"model": "Exclude 6 providers with strongest concerns", "providers": 164, "observations": 1968, "exposure": "log_volume", "minutes_per_10pct_more_volume": -1.7583250666804713, "ci95_low_minutes": -4.712761121720067, "ci95_high_minutes": 1.1961109883591245, "p_value": 0.24163139524317334}
+{"model": "Exclude 7 providers including mixed coverage", "providers": 163, "observations": 1956, "exposure": "log_volume", "minutes_per_10pct_more_volume": -1.9830668051828824, "ci95_low_minutes": -5.205878495970517, "ci95_high_minutes": 1.2397448856047528, "p_value": 0.22610126040521306}
+{"model": "Stress test: exclude all 11 flagged providers", "providers": 159, "observations": 1908, "exposure": "log_volume", "minutes_per_10pct_more_volume": -2.297792517794399, "ci95_low_minutes": -6.280058979702237, "ci95_high_minutes": 1.6844739441134389, "p_value": 0.2561608949589604}
+{"model": "Use MSitAE volume (positive all 12 months)", "providers": 147, "observations": 1764, "exposure": "log_msitae", "minutes_per_10pct_more_volume": 1.0149449998273041, "ci95_low_minutes": -1.339930543465799, "ci95_high_minutes": 3.3698205431204076, "p_value": 0.3957203283960047}
+{"model": "Coverage 80-120% in every month", "providers": 109, "observations": 1308, "exposure": "log_volume", "minutes_per_10pct_more_volume": 0.8323400325064222, "ci95_low_minutes": -1.8985700445438605, "ci95_high_minutes": 3.563250109556705, "p_value": 0.5470199022440367}
+{"model": "Type 1 present; exclude 7 concern providers", "providers": 120, "observations": 1440, "exposure": "log_volume", "minutes_per_10pct_more_volume": -4.698523455435848, "ci95_low_minutes": -10.13060016482804, "ci95_high_minutes": 0.7335532539563457, "p_value": 0.08937119448668888}
+AUDIT COMPLETE {"flagged_records": 42, "flagged_providers": 11, "source_checks": 252, "source_mismatches": 0, "extreme_flag_rule": "Outside the 1st/99th percentiles of provider/month-adjusted log daily ECDS volume; not a data-error rule.", "cutoffs_log_volume_x100": [-27.40721451160998, 29.348587787050068], "flagged_exposure_variation_share_pct": 90.07725786232635, "category_counts": {"large_change_no_comparator": 21, "cross_source_scope_concern": 11, "mixed_corroboration": 4, "no_comparator_unresolved": 4, "cross_source_supported": 2}, "confirmed_errors": 0, "interpretation": "No copying/transformation errors found. Several series have substantial reporting/scope concerns. No record-specific official correction was located; confirmed_errors=0 does not mean all records are valid.", "raw_source_sha256": "fd14ae027dd6392bb947e741b6d06d3be4edf012c92cd7b7e51aaac2a379d217", "input_sha256": "5a48c6d7f249db988cdebe8631cf5633f26c25c24644e13ed24688baa7aa2e10"}
+Reconstructed 1451 provider-months: out/run_20261201_212254/pkg/nhs_bed_occupancy_analysis/reconstructed_matched_input.csv
+{"model": "Pooled unadjusted association", "outcome": "median_los_gap_minutes", "observations": 1416, "providers": 118, "minutes_per_5pp_occupancy": 36.108667656717614, "ci95_low_minutes": 22.0744619785593, "ci95_high_minutes": 50.14287333487594, "p_value_two_sided": 1.3498687919972663e-06, "beta_minutes_per_1pp": 7.221733531343523, "cluster_se_per_1pp": 1.4172761438097983, "cluster_inference_df": 117, "formula": "median_los_gap_minutes ~ occupancy_pp"}
+{"model": "All 120 complete trusts", "outcome": "median_los_gap_minutes", "observations": 1440, "providers": 120, "minutes_per_5pp_occupancy": 25.515506228990866, "ci95_low_minutes": 1.4857351587091516, "ci95_high_minutes": 49.545277299272584, "p_value_two_sided": 0.03761499807456739, "beta_minutes_per_1pp": 5.1031012457981735, "cluster_se_per_1pp": 2.427127172358033, "cluster_inference_df": 119, "formula": "median_los_gap_minutes ~ occupancy_pp + log_volume + C(provider_code) + C(month)"}
+{"model": "Primary: exclude prior reporting concerns", "outcome": "median_los_gap_minutes", "observations": 1416, "providers": 118, "minutes_per_5pp_occupancy": 26.13304733831719, "ci95_low_minutes": 1.8965089433215665, "ci95_high_minutes": 50.36958573331282, "p_value_two_sided": 0.03481195672629874, "beta_minutes_per_1pp": 5.2266094676634385, "cluster_se_per_1pp": 2.447581891237124, "cluster_inference_df": 117, "formula": "median_los_gap_minutes ~ occupancy_pp + log_volume + C(provider_code) + C(month)"}
+{"model": "Coverage 80-120% every month", "outcome": "median_los_gap_minutes", "observations": 1080, "providers": 90, "minutes_per_5pp_occupancy": 15.029513569047632, "ci95_low_minutes": -4.9454232439907475, "ci95_high_minutes": 35.00445038208601, "p_value_two_sided": 0.13844150843909733, "beta_minutes_per_1pp": 3.0059027138095264, "cluster_se_per_1pp": 2.0105838898023114, "cluster_inference_df": 89, "formula": "median_los_gap_minutes ~ occupancy_pp + log_volume + C(provider_code) + C(month)"}
+{"model": "Without volume adjustment", "outcome": "median_los_gap_minutes", "observations": 1416, "providers": 118, "minutes_per_5pp_occupancy": 23.564734973457483, "ci95_low_minutes": 0.2592930136483318, "ci95_high_minutes": 46.870176933266634, "p_value_two_sided": 0.04754541250355248, "beta_minutes_per_1pp": 4.712946994691497, "cluster_se_per_1pp": 2.3535530024322604, "cluster_inference_df": 117, "formula": "median_los_gap_minutes ~ occupancy_pp + C(provider_code) + C(month)"}
+{"model": "MSitAE volume adjustment", "outcome": "median_los_gap_minutes", "observations": 1416, "providers": 118, "minutes_per_5pp_occupancy": 22.734004553575282, "ci95_low_minutes": 0.25212570153363423, "ci95_high_minutes": 45.21588340561693, "p_value_two_sided": 0.0475262499734586, "beta_minutes_per_1pp": 4.546800910715056, "cluster_se_per_1pp": 2.2703836109947884, "cluster_inference_df": 117, "formula": "median_los_gap_minutes ~ occupancy_pp + log_msitae_volume + C(provider_code) + C(month)"}
+{"model": "At least 100 admitted eligible visits every month", "outcome": "median_los_gap_minutes", "observations": 1404, "providers": 117, "minutes_per_5pp_occupancy": 28.018715418328, "ci95_low_minutes": 3.6536808600193016, "ci95_high_minutes": 52.3837499766367, "p_value_two_sided": 0.02458033528811377, "beta_minutes_per_1pp": 5.6037430836656, "cluster_se_per_1pp": 2.460336734799017, "cluster_inference_df": 116, "formula": "median_los_gap_minutes ~ occupancy_pp + log_volume + C(provider_code) + C(month)"}
+{"model": "Previous-month occupancy", "outcome": "median_los_gap_minutes", "observations": 1298, "providers": 118, "minutes_per_5pp_occupancy": 5.042406532299578, "ci95_low_minutes": -15.800807005838106, "ci95_high_minutes": 25.885620070437266, "p_value_two_sided": 0.6327536138219246, "beta_minutes_per_1pp": 1.0084813064599156, "cluster_se_per_1pp": 2.1048992714928287, "cluster_inference_df": 117, "formula": "median_los_gap_minutes ~ previous_month_occupancy_pp + log_volume + C(provider_code) + C(month)"}
+{"model": "All 1451 matched records", "outcome": "median_los_gap_minutes", "observations": 1451, "providers": 121, "minutes_per_5pp_occupancy": 25.70264749167982, "ci95_low_minutes": 1.8218494026297138, "ci95_high_minutes": 49.58344558072993, "p_value_two_sided": 0.03513140095468525, "beta_minutes_per_1pp": 5.1405294983359635, "cluster_se_per_1pp": 2.4122866165503978, "cluster_inference_df": 120, "formula": "median_los_gap_minutes ~ occupancy_pp + log_volume + C(provider_code) + C(month)"}
+{"model": "Admitted median", "outcome": "median_los_admitted_minutes", "observations": 1416, "providers": 118, "minutes_per_5pp_occupancy": 31.663098697205328, "ci95_low_minutes": 8.36552509097678, "ci95_high_minutes": 54.96067230343388, "p_value_two_sided": 0.008154169462073597, "beta_minutes_per_1pp": 6.332619739441066, "cluster_se_per_1pp": 2.3527583988703213, "cluster_inference_df": 117, "formula": "median_los_admitted_minutes ~ occupancy_pp + log_volume + C(provider_code) + C(month)"}
+{"model": "Non-admitted median", "outcome": "median_los_nonadmitted_minutes", "observations": 1416, "providers": 118, "minutes_per_5pp_occupancy": 5.530051358888138, "ci95_low_minutes": 1.7352696765589788, "ci95_high_minutes": 9.324833041217298, "p_value_two_sided": 0.004646545409017442, "beta_minutes_per_1pp": 1.1060102717776277, "cluster_se_per_1pp": 0.38322464930821143, "cluster_inference_df": 117, "formula": "median_los_nonadmitted_minutes ~ occupancy_pp + log_volume + C(provider_code) + C(month)"}
+SUMMARY {"analysis_date": "2026-11-30", "primary_observations": 1416, "primary_providers": 118, "source_observations": 1451, "source_providers": 121, "complete_observations": 1440, "complete_providers": 120, "excluded_prior_concern_providers": ["RWD", "RQW"], "pooled_pearson": 0.21678182288507766, "pooled_spearman": 0.18921329481973706, "adjusted_partial_pearson": 0.09918773091246583, "exposure_support": {"minimum_pct": 56.99999999999999, "maximum_pct": 100.0, "mean_pct": 92.76405367231638, "median_within_provider_monthly_sd_pp": 1.2893227046815139}, "negative_gap_records": 91, "admitted_eligible_below_100_records": 9, "all_figure2_observations_shown": 1416, "largest_provider_exposure_variation_share_pct": 7.705218561616902, "largest_variation_provider": "RQ3", "leave_one_provider_out_range_minutes_per_5pp": [19.289057598920184, 31.080211525069295], "primary_model": {"model": "Primary: exclude prior reporting concerns", "outcome": "median_los_gap_minutes", "observations": 1416, "providers": 118, "minutes_per_5pp_occupancy": 26.13304733831719, "ci95_low_minutes": 1.8965089433215665, "ci95_high_minutes": 50.36958573331282, "p_value_two_sided": 0.03481195672629874, "beta_minutes_per_1pp": 5.2266094676634385, "cluster_se_per_1pp": 2.447581891237124, "cluster_inference_df": 117, "formula": "median_los_gap_minutes ~ occupancy_pp + log_volume + C(provider_code) + C(month)"}, "input_sha256": "8c1cb41072a36ae64cf0f789b7e61332557a49e03799ae0bac5786e85a1ff323", "versions": {"python": "3.10.22", "numpy": "2.2.6", "pandas": "2.3.3", "scipy": "1.15.3", "statsmodels": "0.15.0", "matplotlib": "3.10.9"}}
+Saved four PNG/PDF figure pairs.
+out/run_20261201_212254/pkg/nhs_bed_occupancy_analysis/validate_workspace_analysis.py:12: RuntimeWarning: divide by zero encountered in matmul
+  inv=np.linalg.inv(X.T@X);beta=inv@X.T@Y;err=Y-X@beta
+out/run_20261201_212254/pkg/nhs_bed_occupancy_analysis/validate_workspace_analysis.py:12: RuntimeWarning: overflow encountered in matmul
+  inv=np.linalg.inv(X.T@X);beta=inv@X.T@Y;err=Y-X@beta
+out/run_20261201_212254/pkg/nhs_bed_occupancy_analysis/validate_workspace_analysis.py:12: RuntimeWarning: invalid value encountered in matmul
+  inv=np.linalg.inv(X.T@X);beta=inv@X.T@Y;err=Y-X@beta
+{"independent_numpy_coefficient_check": "passed", "independent_numpy_provider_clustered_se_check": "passed", "primary_source_numeric_checks": 11328, "primary_source_mismatches": 0, "duplicate_source_keys": 0, "source_bed_provider_months": 1452, "primary_rows": 1416, "primary_trusts": 118, "full_regression_parameter_count": 131, "negative_gaps_retained": 91, "interpretation": "Negative gaps compare distinct group medians and are not treated as impossible values."}
+{"model": "Primary volume model", "providers": 170, "observations": 2040, "minutes_per_10pct_more_volume": -0.034056382778993255, "ci95_low_t": -1.1479281282840084, "ci95_high_t": 1.0798153627260219, "p_value_t": 0.9519420757143255, "ci95_low_normal": -1.139951732465461, "ci95_high_normal": 1.0718389669074746, "inference_df": 169, "formula": "median_los_minutes ~ log_volume + C(provider_code) + C(month)"}
+{"model": "Type 1 present only, no concern-based exclusions", "providers": 123, "observations": 1476, "minutes_per_10pct_more_volume": -2.3610778515522974, "ci95_low_t": -7.065170965048804, "ci95_high_t": 2.3430152619442093, "p_value_t": 0.32238399167708787, "ci95_low_normal": -7.0185104886726855, "ci95_high_normal": 2.296354785568091, "inference_df": 122, "formula": "median_los_minutes ~ log_volume + C(provider_code) + C(month)"}
+{"model": "Type 1 present, exclude RWD and RQW", "providers": 121, "observations": 1452, "minutes_per_10pct_more_volume": -2.766209163609271, "ci95_low_t": -8.118437996545191, "ci95_high_t": 2.5860196693266504, "p_value_t": 0.3082274995345102, "ci95_low_normal": -8.064463952161613, "ci95_high_normal": 2.5320456249430707, "inference_df": 120, "formula": "median_los_minutes ~ log_volume + C(provider_code) + C(month)"}
+{"model": "Volume model restricted to the 121 bed-matched provider codes", "providers": 121, "observations": 1452, "minutes_per_10pct_more_volume": -3.7033598396614344, "ci95_low_t": -8.872816589337747, "ci95_high_t": 1.4660969100148782, "p_value_t": 0.15866376192370216, "ci95_low_normal": -8.820685692704732, "ci95_high_normal": 1.413966013381863, "inference_df": 120, "formula": "median_los_minutes ~ log_volume + C(provider_code) + C(month)"}
+{"model": "Coverage 80-120% every month", "providers": 109, "observations": 1308, "minutes_per_10pct_more_volume": 0.8323400325064222, "ci95_low_t": -1.8985700445438605, "ci95_high_t": 3.563250109556705, "p_value_t": 0.5470199022440367, "ci95_low_normal": -1.8679712375444346, "ci95_high_normal": 3.532651302557279, "inference_df": 108, "formula": "median_los_minutes ~ log_volume + C(provider_code) + C(month)"}
+{"model": "MSitAE volume, positive all 12 months", "providers": 147, "observations": 1764, "minutes_per_10pct_more_volume": 1.0149449998273041, "ci95_low_t": -1.339930543465799, "ci95_high_t": 3.3698205431204076, "p_value_t": 0.3957203283960047, "ci95_low_normal": -1.3204112887988464, "ci95_high_normal": 3.350301288453455, "inference_df": 146, "formula": "median_los_minutes ~ log_msitae + C(provider_code) + C(month)"}
+{"model": "Exclude 8 providers with at least 2 flags", "providers": 162, "observations": 1944, "minutes_per_10pct_more_volume": -1.6720266843130396, "ci95_low_t": -5.237033438904879, "ci95_high_t": 1.8929800702788004, "p_value_t": 0.35572505127260257, "ci95_low_normal": -5.21023623128119, "ci95_high_normal": 1.866182862655111, "inference_df": 161, "formula": "median_los_minutes ~ log_volume + C(provider_code) + C(month)"}
+{"model": "All available records", "providers": 177, "observations": 2085, "minutes_per_10pct_more_volume": 0.004192913290162413, "ci95_low_t": -1.0105201138498723, "ci95_high_t": 1.0189059404301972, "p_value_t": 0.9935026588314011, "ci95_low_normal": -1.0035427513283386, "ci95_high_normal": 1.0119285779086633, "inference_df": 176, "formula": "median_los_minutes ~ log_volume + C(provider_code) + C(month)"}
+SUMMARY {"pooled_pearson": 0.14627245336185496, "pooled_spearman": 0.29243163095873387, "flagged_records": 42, "flags_outside_80_120": 37, "flags_with_unequal_published_counts": 42, "excluded_8_provider_codes": ["8J094", "AD903", "AGQ", "AQN04", "DX802", "RQW", "RWD", "RY5"], "flag_cutoffs_log_volume": [-0.2740721451160998, 0.2934858778705007], "primary_saved_output_match": true}
+providers in source: 185
+excluded: 15
+kept: 170 providers, 2040 records
+Sample: 170 providers, 2040 records
+Figure 1: pooled r = 0.146
+Figure 2: view -27.4 to 29.3; 42 records outside (11 providers)
+Figure 3: volume peaks March 2026; stay peaks January 2026
+         visits_per_day  median_minutes
+month                                  
+2025-04           418.8           162.7
+2025-05           424.0           159.9
+2025-06           431.4           160.6
+2025-07           426.1           156.3
+2025-08           400.4           156.0
+2025-09           423.1           160.2
+2025-10           429.5           161.6
+2025-11           431.8           163.1
+2025-12           412.2           162.1
+2026-01           412.9           164.2
+2026-02           416.9           159.0
+2026-03           434.1           155.4
+Figure 4: minutes per 10% higher volume [95% CI], records
+  Original sample (170)             -0.03 [ -1.15,  1.08]  n=2040
+  Exclude 8 providers (162)         -1.67 [ -5.24,  1.89]  n=1944
+  Coverage 80-120% (109)             0.83 [ -1.90,  3.56]  n=1308
+  MSitAE counts (147)                1.01 [ -1.34,  3.37]  n=1764
+  Type 1 providers (121)            -3.70 [ -8.87,  1.47]  n=1452
+  Exclude row: providers with 2+ of the 42 extreme records
+Footnote: Volume is ECDS attendances (CQI measure AEQI011, MSITAE_COMPARISON_ECDS), which are lower than SitRep (MSitAE) attendance totals.
+Saved 5 deck figures, captions and manifest to out/run_20261201_212254/deck_figures
+
+Committed-results comparison (compare_shipped.csv):
+  IDENTICAL              37
+
+Deck/report numbers (claims_check.csv): 105 of 105 match
+results_manifest.csv: 110 entries (105 numbers, 5 figures); 0 numbers not matching
+results_manifest.csv matches results/: 105 number rows, 5 figure rows (hash fields excluded)
+match   Volume -> median stay (min per 10%)
+match   Occupancy -> stay gap (min per 5 pp)
+match   Occupancy -> admitted median
+match   Occupancy -> non-admitted median
+match   Occupancy -> stay gap, 80-120% coverage rule
+study.py: 5 of 5 estimates match results/
+5 of 5 deck figures byte-identical to figures/
